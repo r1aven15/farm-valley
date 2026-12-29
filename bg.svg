@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1392 752" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb48a"/>
+      <stop offset="0.5" stop-color="#ffd9a3"/>
+      <stop offset="1" stop-color="#fff3cf"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff2b0" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffe08a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b7d494"/>
+      <stop offset="1" stop-color="#8fbd72"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8cc46a"/>
+      <stop offset="1" stop-color="#5fa54c"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ab556"/>
+      <stop offset="1" stop-color="#3f8a3c"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a23a2c"/>
+      <stop offset="1" stop-color="#7b2a20"/>
+    </linearGradient>
+    <linearGradient id="barn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2564a"/>
+      <stop offset="1" stop-color="#b03d33"/>
+    </linearGradient>
+    <linearGradient id="pond" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd4f2"/>
+      <stop offset="1" stop-color="#4aa3d4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- небо -->
+  <rect width="1392" height="752" fill="url(#sky)"/>
+
+  <!-- солнце -->
+  <circle cx="1030" cy="205" r="190" fill="url(#sunGlow)"/>
+  <circle cx="1030" cy="205" r="72" fill="#ffe28a"/>
+  <circle cx="1030" cy="205" r="56" fill="#fff3bd"/>
+
+  <!-- облака -->
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="250" cy="128" rx="86" ry="26"/>
+    <ellipse cx="300" cy="108" rx="56" ry="24"/>
+    <ellipse cx="196" cy="116" rx="42" ry="18"/>
+    <ellipse cx="700" cy="86" rx="70" ry="20"/>
+    <ellipse cx="742" cy="70" rx="44" ry="18"/>
+    <ellipse cx="1210" cy="112" rx="92" ry="24"/>
+    <ellipse cx="1262" cy="92" rx="52" ry="20"/>
+  </g>
+
+  <!-- дальние холмы -->
+  <path d="M0 430 C 160 350, 300 380, 470 420 C 640 460, 760 360, 940 380 C 1100 398, 1250 360, 1392 420 L1392 752 L0 752 Z" fill="url(#hillFar)"/>
+
+  <!-- средние холмы -->
+  <path d="M0 490 C 150 420, 360 450, 560 490 C 760 530, 900 440, 1080 460 C 1220 476, 1310 450, 1392 480 L1392 752 L0 752 Z" fill="url(#hillMid)"/>
+
+  <!-- амбар: силос -->
+  <g>
+    <rect x="962" y="300" width="64" height="230" rx="10" fill="#d9b98a"/>
+    <path d="M962 310 Q994 250 1026 310 Z" fill="#b89462"/>
+    <rect x="962" y="340" width="64" height="8" fill="#c4a273"/>
+    <rect x="962" y="420" width="64" height="8" fill="#c4a273"/>
+    <rect x="962" y="500" width="64" height="8" fill="#c4a273"/>
+  </g>
+
+  <!-- амбар -->
+  <g>
+    <rect x="1050" y="360" width="220" height="176" fill="url(#barn)"/>
+    <path d="M1034 370 L1160 268 L1286 370 Z" fill="url(#roof)"/>
+    <rect x="1042" y="364" width="236" height="12" rx="6" fill="#f3ead7"/>
+    <!-- ворота -->
+    <rect x="1124" y="420" width="76" height="116" rx="6" fill="#f3ead7"/>
+    <rect x="1130" y="426" width="64" height="110" rx="4" fill="#7a3b23"/>
+    <path d="M1130 426 L1194 536 M1194 426 L1130 536" stroke="#f3ead7" stroke-width="7"/>
+    <!-- окно -->
+    <rect x="1080" y="404" width="30" height="30" rx="4" fill="#f3ead7"/>
+    <rect x="1085" y="409" width="20" height="20" rx="2" fill="#ffe59a"/>
+    <!-- сеновал наверху -->
+    <rect x="1146" y="318" width="28" height="28" rx="4" fill="#f3ead7"/>
+    <rect x="1150" y="322" width="20" height="20" rx="2" fill="#ffe59a"/>
+  </g>
+
+  <!-- дорожка к амбару -->
+  <path d="M1080 536 C 1010 590, 930 640, 850 752 L1210 752 C 1180 650, 1130 580, 1100 536 Z" fill="#e8cf9c" opacity="0.85"/>
+
+  <!-- передний луг -->
+  <path d="M0 560 C 180 520, 380 560, 560 580 C 760 602, 980 560, 1140 566 C 1250 570, 1330 590, 1392 580 L1392 752 L0 752 Z" fill="url(#grass)"/>
+
+  <!-- пруд -->
+  <ellipse cx="620" cy="672" rx="170" ry="44" fill="url(#pond)"/>
+  <ellipse cx="590" cy="660" rx="80" ry="14" fill="#ffffff" opacity="0.35"/>
+  <ellipse cx="670" cy="684" rx="46" ry="8" fill="#ffffff" opacity="0.2"/>
+
+  <!-- забор -->
+  <g fill="#f6eedd">
+    <rect x="0" y="592" width="1392" height="7" opacity="0.9"/>
+    <rect x="0" y="616" width="1392" height="6" opacity="0.85"/>
+    <g>
+      <rect x="36" y="576" width="12" height="56" rx="4"/><rect x="96" y="576" width="12" height="56" rx="4"/>
+      <rect x="156" y="576" width="12" height="56" rx="4"/><rect x="216" y="576" width="12" height="56" rx="4"/>
+      <rect x="276" y="576" width="12" height="56" rx="4"/><rect x="336" y="576" width="12" height="56" rx="4"/>
+      <rect x="396" y="576" width="12" height="56" rx="4"/>
+      <rect x="1000" y="576" width="12" height="56" rx="4"/><rect x="1060" y="576" width="12" height="56" rx="4"/>
+      <rect x="1120" y="576" width="12" height="56" rx="4"/><rect x="1180" y="576" width="12" height="56" rx="4"/>
+    </g>
+  </g>
+
+  <!-- яблоня слева -->
+  <g>
+    <rect x="236" y="452" width="24" height="120" rx="10" fill="#7a4a2a"/>
+    <circle cx="248" cy="400" r="74" fill="#4f9a44"/>
+    <circle cx="196" cy="430" r="52" fill="#5cae4e"/>
+    <circle cx="304" cy="428" r="50" fill="#5cae4e"/>
+    <circle cx="248" cy="356" r="46" fill="#63b655"/>
+    <g fill="#e5483b">
+      <circle cx="214" cy="388" r="8"/><circle cx="286" cy="402" r="8"/><circle cx="246" cy="440" r="8"/>
+      <circle cx="186" cy="436" r="7"/><circle cx="318" cy="442" r="7"/><circle cx="268" cy="358" r="7"/>
+    </g>
+  </g>
+
+  <!-- дерево у амбара -->
+  <g>
+    <rect x="1316" y="470" width="20" height="100" rx="8" fill="#7a4a2a"/>
+    <circle cx="1326" cy="424" r="62" fill="#4f9a44"/>
+    <circle cx="1276" cy="450" r="44" fill="#5cae4e"/>
+    <circle cx="1372" cy="452" r="40" fill="#5cae4e"/>
+  </g>
+
+  <!-- подсолнухи на переднем плане -->
+  <g>
+    <g transform="translate(86,668)">
+      <rect x="-4" y="0" width="8" height="84" fill="#3f8a3c"/>
+      <g fill="#ffc93c"><circle cx="0" cy="-14" r="12"/><circle cx="-16" cy="-14" r="12"/><circle cx="16" cy="-14" r="12"/><circle cx="0" cy="-30" r="12"/><circle cx="0" cy="2" r="12"/><circle cx="-12" cy="-26" r="12"/><circle cx="12" cy="-26" r="12"/><circle cx="-12" cy="-2" r="12"/><circle cx="12" cy="-2" r="12"/></g>
+      <circle cx="0" cy="-14" r="9" fill="#7a4a2a"/>
+    </g>
+    <g transform="translate(140,690) scale(0.85)">
+      <rect x="-4" y="0" width="8" height="84" fill="#3f8a3c"/>
+      <g fill="#ffc93c"><circle cx="0" cy="-14" r="12"/><circle cx="-16" cy="-14" r="12"/><circle cx="16" cy="-14" r="12"/><circle cx="0" cy="-30" r="12"/><circle cx="0" cy="2" r="12"/><circle cx="-12" cy="-26" r="12"/><circle cx="12" cy="-26" r="12"/><circle cx="-12" cy="-2" r="12"/><circle cx="12" cy="-2" r="12"/></g>
+      <circle cx="0" cy="-14" r="9" fill="#7a4a2a"/>
+    </g>
+    <g transform="translate(1290,690) scale(0.9)">
+      <rect x="-4" y="0" width="8" height="84" fill="#3f8a3c"/>
+      <g fill="#ffc93c"><circle cx="0" cy="-14" r="12"/><circle cx="-16" cy="-14" r="12"/><circle cx="16" cy="-14" r="12"/><circle cx="0" cy="-30" r="12"/><circle cx="0" cy="2" r="12"/><circle cx="-12" cy="-26" r="12"/><circle cx="12" cy="-26" r="12"/><circle cx="-12" cy="-2" r="12"/><circle cx="12" cy="-2" r="12"/></g>
+      <circle cx="0" cy="-14" r="9" fill="#7a4a2a"/>
+    </g>
+  </g>
+
+  <!-- птицы -->
+  <g stroke="#5b4a3a" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M452 170 q10 -10 20 0 q10 -10 20 0"/>
+    <path d="M520 146 q8 -8 16 0 q8 -8 16 0"/>
+    <path d="M410 152 q7 -7 14 0 q7 -7 14 0"/>
+  </g>
+</svg>

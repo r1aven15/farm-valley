@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6b3a">
+<title>Урожайная долина — браузерная ферма</title>
+<meta name="description" content="Урожайная долина — уютная браузерная ферма: сажайте, поливайте, собирайте урожай, выполняйте заказы и развивайте хозяйство. Играется на телефоне и компьютере.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="hud">
+    <div class="hud-profile">
+      <div class="lvl-badge">Ур.&nbsp;<b id="lvl">1</b></div>
+      <div class="xp-wrap">
+        <div class="xp-track"><i id="xpFill"></i></div>
+        <span id="xpText">0 / 40 опыта</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="coins" id="coinsBox" aria-label="Монеты"><span class="coin-ic">🪙</span><b id="coins">40</b></div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="Звук">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ПОЛЕ -->
+    <section id="tab-field" class="tab active" aria-label="Поле">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>Урожайная долина</h1>
+          <p id="rankText">Огородник · собрано 0</p>
+        </div>
+        <button id="shareBtn" class="share-btn" type="button">Поделиться</button>
+      </div>
+
+      <div class="panel field-panel">
+        <div class="panel-head">
+          <h2>Грядки</h2>
+          <span class="hint-inline" id="fieldHint">Нажмите на грядку, чтобы посадить</span>
+        </div>
+        <div id="plots" class="plots"></div>
+      </div>
+    </section>
+
+    <!-- МАГАЗИН -->
+    <section id="tab-shop" class="tab" aria-label="Магазин" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Семена</h2><span class="hint-inline">Открываются с уровнем</span></div>
+        <div id="seeds" class="seeds"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Улучшения</h2><span class="hint-inline">Действуют на всё хозяйство</span></div>
+        <div id="upgrades" class="upgrades"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Склад</h2><button id="sellAllBtn" class="ghost-btn" type="button">Продать всё</button></div>
+        <div id="warehouse" class="warehouse"></div>
+      </div>
+    </section>
+
+    <!-- ЗАКАЗЫ -->
+    <section id="tab-orders" class="tab" aria-label="Заказы" hidden>
+      <div class="panel">
+        <div class="panel-head"><h2>Заказы покупателей</h2><span class="hint-inline" id="ordersDone">Выполнено: 0</span></div>
+        <p class="hint">За урожай по заказу платят больше, чем на рынке. Вырастите нужное и нажмите «Сдать заказ».</p>
+        <div id="orders" class="orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Разделы">
+    <button class="tab-btn active" data-tab="field" type="button"><span class="tab-ic">🌱</span><span>Поле</span></button>
+    <button class="tab-btn" data-tab="shop" type="button"><span class="tab-ic">🛒</span><span>Магазин</span><i class="dot" id="shopDot" hidden></i></button>
+    <button class="tab-btn" data-tab="orders" type="button"><span class="tab-ic">📦</span><span>Заказы</span><i class="dot" id="ordersDot" hidden></i></button>
+  </nav>
+</div>
+
+<!-- Выбор культуры -->
+<div id="picker" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+    <div class="sheet-head">
+      <h3 id="pickerTitle">Что посадить?</h3>
+      <button class="icon-btn" type="button" data-close="1" aria-label="Закрыть">✕</button>
+    </div>
+    <div id="pickerList" class="picker-list"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="pops" class="pops" aria-hidden="true"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
