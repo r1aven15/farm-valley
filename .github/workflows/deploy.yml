@@ -1,0 +1,47 @@
+name: Публикация на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Импорт файлов игры
+        run: |
+          if [ ! -f index.html ]; then
+            curl -fsSL -o index.html "https://envs.sh/E4jgs0yt.html"
+            curl -fsSL -o style.css "https://envs.sh/ERpBpe6x.css"
+            curl -fsSL -o game.js "https://envs.sh/fj4DJKfm.js"
+            curl -fsSL -o README.md "https://envs.sh/pcv7BQ46.md"
+            curl -fsSL -o icon.svg "https://envs.sh/LjfT9Rc6.svg"
+            curl -fsSL -o bg.svg "https://envs.sh/HEhuX6TY.svg"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Файлы игры «Урожайная долина»"
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
