@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -22,21 +22,17 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Импорт файлов игры
+      - name: Включить GitHub Pages
+        continue-on-error: true
         run: |
-          if [ ! -f index.html ]; then
-            curl -fsSL -o index.html "https://envs.sh/E4jgs0yt.html"
-            curl -fsSL -o style.css "https://envs.sh/ERpBpe6x.css"
-            curl -fsSL -o game.js "https://envs.sh/fj4DJKfm.js"
-            curl -fsSL -o README.md "https://envs.sh/pcv7BQ46.md"
-            curl -fsSL -o icon.svg "https://envs.sh/LjfT9Rc6.svg"
-            curl -fsSL -o bg.svg "https://envs.sh/HEhuX6TY.svg"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -A
-            git commit -m "Файлы игры «Урожайная долина»"
-            git push origin HEAD:main
-          fi
+          code=$(curl -s -o /tmp/pages.json -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"build_type":"workflow"}')
+          echo "POST /pages -> HTTP $code"
+          cat /tmp/pages.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true
