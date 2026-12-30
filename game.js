@@ -145,7 +145,7 @@
   function fmtTime(ms) {
     const s = Math.max(1, Math.ceil(ms / 1000));
     if (s < 60) return s + ' сек';
-    return Math.floor(s / 60) + ' мин ' + String(s % 60).padStart(2, '0') + ' сек';
+    return Math.floor(s / 60) + 'м ' + String(s % 60).padStart(2, '0') + 'с';
   }
 
   function makeOrder() {
